@@ -1,0 +1,116 @@
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --card: #020617;
+  --border: rgba(255,255,255,.08);
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --danger: #ef4444;
+  --success: #22c55e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont;
+  background: linear-gradient(180deg, #020617, #020617);
+  color: var(--text);
+}
+
+/* links */
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* buttons */
+button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+button + button {
+  margin-left: 6px;
+}
+
+/* danger buttons (delete) */
+button[style*="Delete"],
+button[style*="Supprimer"] {
+  background: var(--danger);
+}
+
+/* inputs */
+input, textarea, select {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--primary);
+}
+
+/* tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border-radius: 12px;
+  overflow: hidden;
+}
+th {
+  background: #020617;
+  text-align: left;
+  font-size: 13px;
+  color: var(--muted);
+}
+td, th {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+tr:hover td {
+  background: rgba(99,102,241,.06);
+}
+
+/* cards */
+.card,
+div[style*="border-radius: 12"] {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+/* headings */
+h1, h2, h3 {
+  font-weight: 800;
+}
+h2 {
+  margin-bottom: 12px;
+}
