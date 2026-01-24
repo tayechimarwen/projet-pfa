@@ -32,7 +32,6 @@ export default function AdminCategoriesPage() {
       setEditingId(null);
       await load();
     } catch (err) {
-      // Laravel validation يرجّع errors object عادة [file:1]
       const msg =
         err?.response?.data?.message ||
         err?.response?.data?.errors?.name?.[0] ||

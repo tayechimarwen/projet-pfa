@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import api, { setAuthToken } from "../../api";
 
-const STATUS_OPTIONS = ["en attente", "en_cours", "expédier", "livre"];
+const STATUS_OPTIONS = ["en attente", "en_cours", "livre"];
 
 export default function AdminOrdersPage() {
   const [orders, setOrders] = useState([]);

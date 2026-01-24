@@ -24,11 +24,10 @@ export default function Catalogue() {
     0
   );
 
-  // NEW: resolve image url from backend fields [file:1]
   const getImageUrl = (p) => {
     if (!p) return null;
-    if (p.image_url) return p.image_url; // upload endpoint may return this [file:1]
-    if (p.image) return `${BASE_URL}/storage/${p.image}`; // stored in public disk [file:1]
+    if (p.image_url) return p.image_url;
+    if (p.image) return `${BASE_URL}/storage/${p.image}`;
     return null;
   };
 
@@ -139,7 +138,7 @@ export default function Catalogue() {
                 cursor: "pointer",
               }}
             >
-              {/* NEW: image in catalogue card */}
+              {/* Image full visible (no crop) */}
               {img && (
                 <img
                   src={img}
@@ -147,8 +146,10 @@ export default function Catalogue() {
                   onClick={(e) => e.stopPropagation()}
                   style={{
                     width: "100%",
-                    height: 140,
-                    objectFit: "cover",
+                    height: 160,
+                    objectFit: "contain", // ✅ show full image [web:72][web:73]
+                    background: "rgba(0,0,0,.25)",
+                    padding: 10,
                     borderRadius: 12,
                     marginBottom: 10,
                     border: "1px solid rgba(255,255,255,.12)",
@@ -173,7 +174,6 @@ export default function Catalogue() {
                       id: p.id,
                       name: p.name,
                       price: p.price,
-                      // store full image URL for cart display if needed
                       image: img ?? null,
                     },
                   });

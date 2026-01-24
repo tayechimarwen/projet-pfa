@@ -80,7 +80,6 @@ class ProductController extends Controller
 
     public function destroy(Product $product)
     {
-        // احذف الصورة من storage قبل ما تمسح المنتج (اختياري)
         if ($product->image) {
             Storage::disk('public')->delete($product->image);
         }
@@ -99,12 +98,10 @@ class ProductController extends Controller
             'image' => ['required', 'image', 'max:2048'], // 2MB
         ]);
 
-        // احذف القديمة
         if ($product->image) {
             Storage::disk('public')->delete($product->image);
         }
 
-        // خزّن الجديدة: storage/app/public/products/....
         $path = $request->file('image')->store('products', 'public');
 
         $product->update(['image' => $path]);

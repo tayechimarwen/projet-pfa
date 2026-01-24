@@ -52,7 +52,6 @@ export default function CheckoutPage() {
       alert(`Commande validée ✅ (Order #${res.data?.id ?? ""})`);
       navigate("/catalogue");
     } catch (e2) {
-      // إذا Unauthenticated، غالبًا token منتهية/غلط → رجّعو للّوجين
       if (e2.response?.status === 401) {
         setAuthToken(null);
         localStorage.removeItem("token");

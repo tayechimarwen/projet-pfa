@@ -38,7 +38,6 @@ Route::middleware('auth:api')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout']);  // BE05
 
-    // مهمّة لـFE15: ترجع معلومات المستخدم الحالي (لازم فيها role أو is_admin)
     Route::get('/me', [AuthController::class, 'me']);           // BE06
 
     // Orders (client)
@@ -73,10 +72,11 @@ Route::middleware(['auth:api', 'is_admin'])->group(function () {
 
     // Products (admin CRUD)
     Route::post('/products', [ProductController::class, 'store']);
+    
+    // CA03 - Upload product image (must be before generic {product} routes)
+    Route::post('/products/{product}/image', [ProductController::class, 'uploadImage']);
+    
     Route::put('/products/{product}', [ProductController::class, 'update']);
     Route::patch('/products/{product}', [ProductController::class, 'update']);
     Route::delete('/products/{product}', [ProductController::class, 'destroy']);
-
-    // CA03 - Upload product image
-    Route::post('/products/{product}/image', [ProductController::class, 'uploadImage']);
 });

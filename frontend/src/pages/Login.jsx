@@ -1,13 +1,23 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import api, { setAuthToken } from "../api";
 
 export default function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+
+  useEffect(() => {
+    if (location.state?.success) {
+      setSuccess(location.state.success);
+      // Nettoyer le state pour éviter de réafficher le message après un rechargement
+      window.history.replaceState({}, document.title);
+    }
+  }, [location.state]);
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -59,6 +69,7 @@ export default function Login() {
         <h2 style={styles.title}>Login</h2>
         <p style={styles.sub}>Entrez votre email et votre mot de passe.</p>
 
+        {success && <div style={styles.success}>{success}</div>}
         {error && <div style={styles.error}>{error}</div>}
 
         <form onSubmit={onSubmit}>
@@ -147,6 +158,15 @@ const styles = {
     fontWeight: 800,
     cursor: "pointer",
     marginTop: 6,
+  },
+  success: {
+    background: "rgba(34,197,94,.14)",
+    border: "1px solid rgba(34,197,94,.30)",
+    color: "#86efac",
+    padding: "10px 12px",
+    borderRadius: 12,
+    marginBottom: 12,
+    fontSize: 14,
   },
   error: {
     background: "rgba(239,68,68,.14)",

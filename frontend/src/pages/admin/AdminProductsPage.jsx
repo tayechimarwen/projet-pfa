@@ -142,7 +142,6 @@ export default function AdminProductsPage() {
   };
 
   const imageUrl = (p) => {
-    // uploadImage يرجّع image_url، لكن list products يرجّع غالبًا image path
     if (p.image_url) return p.image_url;
     if (p.image) return `http://localhost:8000/storage/${p.image}`;
     return null;
